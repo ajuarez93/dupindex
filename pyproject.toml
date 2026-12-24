@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dupindex"
+version = "0.1.0"
+description = "Near-duplicate photo index: int8 multi-crop embeddings fused with a perceptual hash. numpy only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Jose Alfonso Guerrero Juarez" }]
+keywords = ["duplicate-detection", "near-duplicate", "perceptual-hash", "phash", "embeddings", "image-search"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+image = ["Pillow>=9.1"]
+dev = ["pytest>=7", "build", "Pillow>=9.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dupindex"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "tools", "bench.py", "README.md", "LICENSE", "TODO.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
